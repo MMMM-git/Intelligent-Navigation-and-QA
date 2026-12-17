@@ -1,0 +1,366 @@
+[
+  {
+    "intent_id": "NAV_READER_REGISTER",
+    "page_key": "reader_register",
+    "intent_desc": "读者证办理",
+    "alias": [
+      "读者证办理",
+      "办读者证",
+      "办证",
+      "新办证",
+      "开通借阅",
+      "开户",
+      "办卡"
+    ],
+    "conflict_group": "G3_办证",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_READER_CARD_LOST",
+    "page_key": "reader_card_lost",
+    "intent_desc": "挂失与补办",
+    "alias": [
+      "挂失补办",
+      "读者证挂失",
+      "卡丢了",
+      "补办读者证",
+      "补卡",
+      "挂失",
+      "证丢了"
+    ],
+    "conflict_group": "G3_办证",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_READER_CARD_CANCEL",
+    "page_key": "reader_card_cancel",
+    "intent_desc": "注销与退证",
+    "alias": [
+      "注销读者证",
+      "退证",
+      "退押金",
+      "销户",
+      "读者证注销",
+      "离校注销"
+    ],
+    "conflict_group": "G3_办证",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_READER_INFO",
+    "page_key": "reader_info",
+    "intent_desc": "个人信息",
+    "alias": [
+      "个人信息",
+      "我的信息",
+      "资料修改",
+      "联系方式修改",
+      "账户信息",
+      "个人资料"
+    ],
+    "conflict_group": "G4_查询",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_READER_CREDIT",
+    "page_key": "reader_credit",
+    "intent_desc": "信用分查询",
+    "alias": [
+      "信用分",
+      "信用积分",
+      "我的信用",
+      "违规记录",
+      "扣分查询",
+      "信用查询"
+    ],
+    "conflict_group": "G4_查询",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_READER_RECORD",
+    "page_key": "reader_record",
+    "intent_desc": "借阅记录与证明",
+    "alias": [
+      "借阅记录",
+      "借阅历史",
+      "借书记录",
+      "开借阅证明",
+      "借阅证明",
+      "历史借阅"
+    ],
+    "conflict_group": "G4_查询",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_BORROW_CHECKOUT",
+    "page_key": "borrow_checkout",
+    "intent_desc": "借书登记",
+    "alias": [
+      "借书登记",
+      "人工借书",
+      "借书",
+      "外借办理",
+      "借阅登记",
+      "柜台借书"
+    ],
+    "conflict_group": "G2_借还",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_BORROW_RETURN",
+    "page_key": "borrow_return",
+    "intent_desc": "还书登记",
+    "alias": [
+      "还书登记",
+      "人工还书",
+      "还书",
+      "归还图书",
+      "还书办理",
+      "柜台还书"
+    ],
+    "conflict_group": "G2_借还",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_BORROW_RENEW",
+    "page_key": "borrow_renew",
+    "intent_desc": "续借申请",
+    "alias": [
+      "续借申请",
+      "图书续借",
+      "续借",
+      "延期归还",
+      "延长借期",
+      "再借几天"
+    ],
+    "conflict_group": "G8_借阅",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_BORROW_RESERVE",
+    "page_key": "borrow_reserve",
+    "intent_desc": "图书预约",
+    "alias": [
+      "图书预约",
+      "预约图书",
+      "预约借书",
+      "到书通知",
+      "排队借书",
+      "预约"
+    ],
+    "conflict_group": "G1_预约",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_BORROW_OVERDUE",
+    "page_key": "borrow_overdue",
+    "intent_desc": "逾期处理",
+    "alias": [
+      "逾期处理",
+      "逾期费",
+      "逾期费缴纳",
+      "逾期查询",
+      "罚款缴纳",
+      "超期"
+    ],
+    "conflict_group": "G8_借阅",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_BORROW_TRANSFER",
+    "page_key": "borrow_transfer",
+    "intent_desc": "通借通还",
+    "alias": [
+      "通借通还",
+      "跨馆借还",
+      "馆际互借",
+      "异地还书",
+      "调拨",
+      "跨馆"
+    ],
+    "conflict_group": "G8_借阅",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_CAT_RECOMMEND",
+    "page_key": "cat_recommend",
+    "intent_desc": "图书荐购",
+    "alias": [
+      "图书荐购",
+      "荐购",
+      "推荐购书",
+      "购书建议",
+      "建议采购",
+      "求购图书"
+    ],
+    "conflict_group": "G5_馆藏",
+    "ambiguity_candidate": false
+  },
+  {
+    "intent_id": "NAV_CAT_CATALOG",
+    "page_key": "cat_catalog",
+    "intent_desc": "编目加工",
+    "alias": [
+      "编目加工",
+      "图书编目",
+      "著录",
+      "分类号",
+      "索书号",
+      "贴条码"
+    ],
+    "conflict_group": "G5_馆藏",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_CAT_SHELF",
+    "page_key": "cat_shelf",
+    "intent_desc": "典藏分配",
+    "alias": [
+      "典藏分配",
+      "图书分配",
+      "上架分配",
+      "馆藏分配",
+      "分到阅览室",
+      "典藏"
+    ],
+    "conflict_group": "G5_馆藏",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_CAT_INVENTORY",
+    "page_key": "cat_inventory",
+    "intent_desc": "馆藏盘点",
+    "alias": [
+      "馆藏盘点",
+      "盘点",
+      "扫码点检",
+      "清点图书",
+      "盘库",
+      "年度盘点"
+    ],
+    "conflict_group": "G5_馆藏",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_CAT_WEED",
+    "page_key": "cat_weed",
+    "intent_desc": "剔旧下架",
+    "alias": [
+      "剔旧下架",
+      "剔旧",
+      "下架",
+      "图书剔除",
+      "旧书处理",
+      "注销馆藏"
+    ],
+    "conflict_group": "G5_馆藏",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_CAT_SEARCH",
+    "page_key": "cat_search",
+    "intent_desc": "馆藏检索",
+    "alias": [
+      "馆藏检索",
+      "查书",
+      "找书",
+      "图书检索",
+      "书目查询",
+      "搜索图书",
+      "查馆藏"
+    ],
+    "conflict_group": "G4_查询",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_SPACE_SEAT",
+    "page_key": "space_seat",
+    "intent_desc": "座位预约",
+    "alias": [
+      "座位预约",
+      "约座位",
+      "阅览座位",
+      "占座",
+      "自习座位",
+      "预约座位"
+    ],
+    "conflict_group": "G1_预约",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_SPACE_ROOM",
+    "page_key": "space_room",
+    "intent_desc": "研讨间预约",
+    "alias": [
+      "研讨间预约",
+      "约研讨间",
+      "讨论室",
+      "预约研讨间",
+      "小组讨论室",
+      "会议室预约"
+    ],
+    "conflict_group": "G1_预约",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_SPACE_LOCKER",
+    "page_key": "space_locker",
+    "intent_desc": "存包柜使用",
+    "alias": [
+      "存包柜",
+      "储物柜",
+      "寄存",
+      "存包",
+      "柜子",
+      "存放物品"
+    ],
+    "conflict_group": "G1_预约",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_DEVICE_SELFCHECK",
+    "page_key": "device_selfcheck",
+    "intent_desc": "自助借还机",
+    "alias": [
+      "自助借还机",
+      "自助借书",
+      "自助还书",
+      "借还机",
+      "自助机借书",
+      "自助设备"
+    ],
+    "conflict_group": "G2_借还",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_DEVICE_REPAIR",
+    "page_key": "device_repair",
+    "intent_desc": "设备故障报修",
+    "alias": [
+      "设备报修",
+      "故障报修",
+      "报修",
+      "设备坏了",
+      "卡纸",
+      "机器故障"
+    ],
+    "conflict_group": "G6_设备",
+    "ambiguity_candidate": true
+  },
+  {
+    "intent_id": "NAV_ERESOURCE_ACCESS",
+    "page_key": "eresource_access",
+    "intent_desc": "电子资源访问",
+    "alias": [
+      "电子资源",
+      "数据库访问",
+      "校外访问",
+      "VPN访问",
+      "电子期刊",
+      "文献下载"
+    ],
+    "conflict_group": "G7_资源",
+    "ambiguity_candidate": false
+  }
+]
+

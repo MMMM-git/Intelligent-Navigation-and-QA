@@ -1,0 +1,101 @@
+ollama:
+  host: "http://127.0.0.1:11434"
+  model_name: "qwen2.5:1.5b-instruct"
+
+temperature: 0.0
+top_p: 0.1
+score_threshold_main: 0.85
+score_threshold_ambiguity: 0.60
+# 模型一个候选都没给出时，按别名表字面补召回使用的置信度
+# 需高于 score_threshold_main，补出来的候选才能直接进入导航
+alias_recall_score: 0.92
+
+enable_permission_check: true
+enable_ambiguity_confirm: true
+enable_multi_turn: true
+# 页面跳转二次确认总开关：true 时所有跳转先询问，用户确认后才返回 need_jump=true
+enable_nav_confirm: true
+
+# 角色必须与 data/permission.json 的键严格一致，否则权限校验全部落空
+support_roles: ["读者", "馆员", "系统管理员"]
+
+# 组级歧义兜底：用户只说上位词（去掉“打开/跳转”后与关键词完全相等）时，
+# 自动补齐同组候选，触发二次选择，避免小模型只给一个候选直接跳错页面。
+# 这里的 intent_id 必须是 data/intent.json 中真实存在的值，否则会被静默忽略。
+ambiguity_keywords:
+  "预约": ["NAV_BORROW_RESERVE", "NAV_SPACE_SEAT", "NAV_SPACE_ROOM"]
+  "借还书": ["NAV_BORROW_CHECKOUT", "NAV_BORROW_RETURN", "NAV_DEVICE_SELFCHECK"]
+  "办证": ["NAV_READER_REGISTER", "NAV_READER_CARD_LOST", "NAV_READER_CARD_CANCEL"]
+  "查询": ["NAV_CAT_SEARCH", "NAV_READER_INFO", "NAV_READER_CREDIT", "NAV_READER_RECORD"]
+  "馆藏": ["NAV_CAT_CATALOG", "NAV_CAT_SHELF", "NAV_CAT_INVENTORY", "NAV_CAT_WEED"]
+  "设备": ["NAV_DEVICE_SELFCHECK", "NAV_DEVICE_REPAIR"]
+  "空间": ["NAV_SPACE_SEAT", "NAV_SPACE_ROOM", "NAV_SPACE_LOCKER"]
+  "借阅": ["NAV_BORROW_RENEW", "NAV_BORROW_OVERDUE", "NAV_BORROW_TRANSFER"]
+ambiguity_keyword_score: 0.9
+
+# 知识问答：规章文档 + BM25/向量混合检索
+# 数据源 data/chunks.jsonl（可用 tools/build_chunks.py 从 data/docs/*.md 重建）
+#
+# 默认 enable_dense: false —— 纯 BM25 检索，零模型依赖，clone 下来就能跑。
+# 想开混合检索：先执行
+#   python tools/build_index.py
+# 下载 bge-small-zh-v1.5 到 models/ 并建好向量库，再把 enable_dense 改成 true。
+qa:
+  enable: true
+  embedding:
+    model_name: "bge-small-zh-v1.5"
+    model_path: "models/bge-small-zh-v1.5"
+    dim: 512
+    normalize: true
+    batch_size: 32
+    device: "cpu"
+    # bge 系列：passage 侧不加前缀，query 侧必须加，否则口语问句召回明显下降
+    query_instruction: "为这个句子生成表示以用于检索相关文章："
+  vector_store:
+    type: "chroma"
+    persist_dir: "data/vector_store"
+    collection: "lib_regs"
+    metric: "cosine"
+  retrieval:
+    # 是否启用向量召回。false 时检索完全由 BM25 承担，问答与导航均不受影响。
+    enable_dense: false
+    top_k: 5
+    # 混合分数阈值：0.65*向量余弦 + 0.35*BM25归一化分，低于此分丢弃
+    score_threshold: 0.30
+    max_context_chunks: 3
+    filter_by_role: true
+    # 超管角色不受条款 roles 限制（platform 管理员页面权限覆盖全部功能）
+    super_roles: ["系统管理员"]
+    # 多召回倍数：先取 top_k * N，再按角色过滤，避免越权块占掉名额
+    over_fetch: 3
+    # 摘要块是整篇文档的目录，压分避免挤掉具体条款
+    summary_penalty: 0.12
+    # 混合检索两路权重：向量管口语改写，BM25 管专有名词/条款编号
+    # 注意两者的联动：enable_dense=false 时向量分恒为 0，若仍按 0.65/0.35 加权，
+    # 混合分上限只有 0.35，会被 score_threshold=0.30 卡掉绝大多数正确条款。
+    # 所以纯 BM25 模式必须把权重压到 0 / 1.0；开了向量再改回 0.65 / 0.35。
+    dense_weight: 0.0
+    lexical_weight: 1.0
+    # 拒答门控（三票，任一达标即回答）：
+    #   ① 语料覆盖率：query 实词的 IDF 加权占比，低于该值说明文档可能没这业务
+    #   ② 语义救援：向量相似度足够高时放行（口语词未收录但语义明确）
+    #   ③ 条款命中率：query 实词在命中条款正文里的占比，防止"答非所问"
+    min_coverage: 0.50
+    rescue_dense_score: 0.62
+    min_evidence: 0.25
+  answer:
+    mode: "extractive"
+    cite_chunk_id: true
+    # 拼答案时只保留分数 >= top1 * ratio 的块，避免弱相关条款硬拼进答案
+    context_score_ratio: 0.90
+    fallback_text: "未在规章文档中检索到相关条款，建议咨询服务台确认。"
+
+confirm:
+  expire_seconds: 300
+  confirm_words: ["确认", "确认跳转", "好的", "好", "是", "是的", "确定", "打开", "跳转", "可以", "去", "前往", "进入", "yes", "ok", "sure"]
+  deny_words: ["不", "不是", "不用", "取消", "不要", "否", "不需要", "不去", "不前往", "不进入", "先不", "no", "cancel", "not"]
+  prompt_nav: "识别到您想要跳转至【{page_name}】页面，是否确认跳转？"
+  prompt_faq_jump: "是否要跳转到【{page_name}】页面查看？"
+  prompt_hint: "（{seconds} 秒内回复“确认”执行跳转，回复“取消”则不跳转）"
+  msg_cancel: "已取消页面跳转"
+  msg_expire: "跳转确认已超时，本次跳转取消"

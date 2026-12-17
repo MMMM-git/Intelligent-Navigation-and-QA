@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+
+# 模型权重与向量库体积大（bge-small 约 90MB），且与代码无关
+models/
+data/vector_store/
+
+# 运行时产物
+*.log
+.report/
+.idea/
+.vscode/
+.DS_Store
+
+# 录屏原件（体积大，压缩后的动图在 docs/media/）
+docs/*.gif
+
+
+# 模型、大文件
+models/
+*.gguf
+
+# 本地临时、日志
+*.log
+outputs/
+temp/
+
+# IDE
+.idea/
+.vscode/

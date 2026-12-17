@@ -1,0 +1,43 @@
+{
+  "预约": [
+    "NAV_BORROW_RESERVE",
+    "NAV_SPACE_SEAT",
+    "NAV_SPACE_ROOM"
+  ],
+  "借还书": [
+    "NAV_BORROW_CHECKOUT",
+    "NAV_BORROW_RETURN",
+    "NAV_DEVICE_SELFCHECK"
+  ],
+  "办证": [
+    "NAV_READER_REGISTER",
+    "NAV_READER_CARD_LOST",
+    "NAV_READER_CARD_CANCEL"
+  ],
+  "查询": [
+    "NAV_CAT_SEARCH",
+    "NAV_READER_INFO",
+    "NAV_READER_CREDIT",
+    "NAV_READER_RECORD"
+  ],
+  "馆藏": [
+    "NAV_CAT_CATALOG",
+    "NAV_CAT_SHELF",
+    "NAV_CAT_INVENTORY",
+    "NAV_CAT_WEED"
+  ],
+  "设备": [
+    "NAV_DEVICE_SELFCHECK",
+    "NAV_DEVICE_REPAIR"
+  ],
+  "空间": [
+    "NAV_SPACE_SEAT",
+    "NAV_SPACE_ROOM",
+    "NAV_SPACE_LOCKER"
+  ],
+  "借阅": [
+    "NAV_BORROW_RENEW",
+    "NAV_BORROW_OVERDUE",
+    "NAV_BORROW_TRANSFER"
+  ]
+}

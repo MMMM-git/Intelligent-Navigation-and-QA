@@ -1,0 +1,19 @@
+# 基础依赖：四个纯 Python 包，都有 wheel，不需要编译工具链
+fastapi>=0.110
+uvicorn>=0.27
+PyYAML>=6.0
+jieba>=0.42.1
+# 意图识别调 Ollama 的 HTTP 接口用；漏了它 adapter/local_adapter.py 直接 ImportError
+requests>=2.28
+
+# ---- 可选：只开 BM25 检索时不需要下面两个 ----
+# 装了并把 config/local.yaml 的 qa.retrieval.enable_dense 改成 true，
+# 才启用「向量 + BM25」混合检索。改完记得把 dense_weight / lexical_weight
+# 调回 0.65 / 0.35，并先把 bge-small-zh-v1.5 下到 models/ 目录。
+# sentence-transformers>=2.2
+# chromadb>=1.0
+
+# ---- 可选：意图识别的大模型 ----
+# adapter/local_adapter.py 走本机 Ollama 的 HTTP 接口，不需要 pip 安装。
+# 没装 / 没启动 Ollama 时 predict_intent 返回空列表，
+# 导航改由「别名表字面召回」承担，功能仍可用、只是口语理解弱一些。
